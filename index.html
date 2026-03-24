@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>파렛트 바코드 체크</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#007bff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/192/192/1607.png">
+
+    <style>
+        /* 기존 스타일 동일 (생략) */
+        body { font-family: 'Malgun Gothic', sans-serif; text-align: center; padding: 20px; background-color: #f0f2f5; margin: 0; overflow: hidden; }
+        /* ... (중략) ... */
+    </style>
+</head>
+<body onclick="focusScanner()">
+
+    <script>
+    /* 서비스 워커 등록 스크립트 */
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js')
+            .then(() => console.log("PWA 준비 완료!"))
+            .catch((err) => console.log("PWA 실패:", err));
+    }
+
+    /* 기존 바코드 로직 동일 (생략) */
+</script>
+</body>
+</html>
